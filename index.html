@@ -436,10 +436,7 @@ function step3(i){
   if(PAY.invoice){n++;h+=`<div class="pstep"><div class="no">${n}</div><div class="b"><div class="t">填寫發票表單</div><div class="d">填寫後${esc(B.short||'我')}會為你開立發票，請保留作為付款憑證。</div><a class="btn ghost sm" href="${esc(PAY.invoice)}" target="_blank" rel="noopener" style="margin-top:12px">✦ 填寫表單，開立發票 →</a></div></div>`;}
   if(s.type==='live'&&s.cal){n++;h+=`<div class="pstep"><div class="no">${n}</div><div class="b"><div class="t">選擇預約時段</div><div class="d">打開行事曆選你方便的時段，確認入帳後為你保留。</div><a class="btn ghost sm" href="${esc(s.cal)}" target="_blank" rel="noopener" style="margin-top:12px">🗓 前往選擇時段 →</a></div></div>`;}
   n++;
-  h+=`<div class="pstep"><div class="no">${n}</div><div class="b"><div class="t">填寫匯款資訊，送出給${esc(B.short||'我')}</div><div class="d">完成以上步驟後，填寫下面資料按送出。</div></div></div>
-  <div class="field"><label>匯款銀行<span class="req">必填</span></label><input id="p-bank" value="${esc(st.f._bank||'')}" placeholder="例：國泰世華、中國信託、郵局" oninput="S(${i}).f._bank=this.value;flowRender(${i})"></div>
-  <div class="field"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="p-last5" inputmode="numeric" maxlength="5" value="${esc(st.f._last5||'')}" placeholder="例：12345" oninput="this.value=this.value.replace(/\\D/g,'');S(${i}).f._last5=this.value;flowRender(${i})"></div>
-  <label class="chkrow"><input type="checkbox" id="p-chk" ${st.chk?'checked':''} onchange="S(${i}).chk=this.checked;flowRender(${i})"><span>我已完成匯款${PAY.invoice?'，也填好發票表單了':''}</span></label>
+  h+=`<div class="pstep"><div class="no">${n}</div><div class="b"><div class="t">送出給${esc(B.short||'我')}</div><div class="d">確認下方內容無誤後，按送出就完成了。</div></div></div>
   <div class="msgbox-t">📋 將傳送給${esc(B.short||'我')}的內容</div><div class="msgbox" id="p-pv"></div>
   <button class="btn" id="p-send" onclick="flowSend(${i})" style="${CFG.gas&&!st.sent?'':'display:none'}">✦ 送出</button>
   <div class="sent-ok" id="p-ok" style="${st.sent?'':'display:none'}">✓ 已送出給${esc(B.short||'我')}！<br><small>對帳後會用 LINE 聯絡你，請留意 LINE 訊息 🔮</small></div>
@@ -447,15 +444,15 @@ function step3(i){
   </div><button class="backlink" onclick="go('home')">← 回首頁</button></section>`;
   return h;
 }
-function payReason(i){const st=S(i);if(!/^\d{5}$/.test(st.f._last5||''))return '請填寫匯款帳號後五碼（5 個數字）';if(!String(st.f._bank||'').trim())return '請填寫匯款銀行';if(!st.chk)return '請勾選「我已完成匯款」';return '';}
+function payReason(i){const st=S(i);return '';}
 function buildMsg(i){
   const s=SVCS[i],st=S(i),p=plan(i);
   let m=`🔮 ${B.brand}｜${s.name}預約\n【方案】${p.name}${s.type==='ritual'&&s.qty?` × ${st.qty}`:''}（${fmt(amount(i))}）\n`;
   if(s.type==='ritual'&&s.moon){const e=moonList()[st.date];m+=`【日期】${fmtFull(e.date)} ${e.sign}座${e.phase==='new'?'新月':'滿月'}\n`;}
   m+='━━━━━━━━━━━\n';
   fieldsOf(i).forEach(f=>{if(f.sub){m+=`\n── ${f.sub.replace(/^\S+\s/,'')} ──\n`;return;}const v=String(st.f[f.k]||'').trim();if(!v&&!f.req)return;m+=f.ta?`${f.l}：\n${v||'（待填）'}\n`:`${f.l}：${v||'（待填）'}\n`;});
-  m+=`\n【匯款資訊】\n匯款銀行：${st.f._bank||'（待填）'}\n帳號後五碼：${st.f._last5||'（待填）'}\n匯款金額：${fmt(amount(i))}\n`;
-  if(PAY.invoice)m+=`發票表單：${st.chk?'已填寫':'（尚未勾選）'}\n`;
+  m+=`\n【匯款資訊】\n匯款金額：${fmt(amount(i))}\n`;
+  if(PAY.invoice)m+=`發票表單：請記得填寫\n`;
   return m+'━━━━━━━━━━━\n謝謝 🙏';
 }
 function flowRender(i){
