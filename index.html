@@ -387,7 +387,7 @@ function chQty(i,d){const st=S(i);st.qty=Math.max(1,Math.min(20,st.qty+d));docum
 /* 第 2 步：表單 */
 function fieldsOf(i){
   const s=SVCS[i],F=[];
-  const contact={k:'contact',l:'你的 LINE ID 或手機號碼',req:1,tip:`${B.short||'我'}收到後會用 LINE 聯絡你。LINE ID 在 LINE「主頁 → 設定 → 個人檔案」可以看到；沒有設定 ID 就填手機號碼。`,ph:'例：xiaomei123 或 0912-345-678'};
+  const contact={k:'contact',l:'你的 IG 帳號',req:1,tip:`${B.short||'我'}收到後會透過 IG 找到你。IG 帳號在 IG「個人檔案」頁最上方可以看到（@ 後面那串）。`,ph:'例：@xiaomei_123'};
   if(s.type==='reading'){
     F.push({k:'name',l:'姓名或綽號',req:1},{k:'gender',l:'性別、星座',req:1,ph:'例：女、天蠍座'},contact);
     if((s.anims||[]).includes('tarot')){const n=+(plan(i)||{}).cards||3;F.push({k:'nums',l:`你選的 ${n} 個數字（1～78）`,req:1,ph:'例：7、23、56',tip:'照上一步的抽牌步驟，默想問題後寫下數字'});}
