@@ -449,7 +449,7 @@ function step3(i){
   h+=`<div class="pstep"><div class="no">${n}</div><div class="b"><div class="t">送出給${esc(B.short||'我')}</div><div class="d">確認下方內容無誤後，按送出就完成了。</div></div></div>
   <div class="msgbox-t">📋 將傳送給${esc(B.short||'我')}的內容</div><div class="msgbox" id="p-pv"></div>
   <button class="btn" id="p-send" onclick="flowSend(${i})" style="${CFG.gas&&!st.sent?'':'display:none'}">✦ 送出</button>
-  <div class="sent-ok" id="p-ok" style="${st.sent?'':'display:none'}">✓ 已送出給${esc(B.short||'我')}！<br><small>對帳後會用 LINE 聯絡你，請留意 LINE 訊息 🔮</small></div>
+  <div class="sent-ok" id="p-ok" style="${st.sent?'':'display:none'}">✓ 已送出給${esc(B.short||'我')}！<br><small>收到後會透過 IG 私訊聯絡你，請留意 IG 訊息 🔮</small></div>
   <div id="p-fb" style="${CFG.gas?'display:none':''}"><a class="btn line" id="p-line" href="${esc(LINE_LINK)}" target="_blank" rel="noopener" onclick="lineSend(event,${i})"><svg style="width:20px;height:20px"><use href="#i-line"/></svg><span id="p-line-t">傳送到 LINE</span></a>${B.oa?'<p class="hint" style="text-align:center;margin-top:8px">LINE 打開後訊息已自動填好，按「傳送」就完成 ✦</p>':'<p class="hint" style="text-align:center;margin-top:8px">按下方按鈕複製訊息，再到 LINE 貼上傳送 ✦</p>'}<button class="btn ghost sm" id="p-copy" onclick="flowCopy(${i})" style="margin-top:10px">📋 複製訊息</button></div>
   </div><button class="backlink" onclick="go('home')">← 回首頁</button></section>`;
   return h;
